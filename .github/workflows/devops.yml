@@ -1,0 +1,19 @@
+name: DevOps Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Clonar el código del repo
+      uses: actions/checkout@v3
+
+    - name: Construir la imagen Docker en la nube
+      run: docker build -t devops-app .
+
+    - name: Probar que la imagen arranca
+      run: docker run -d -p 80:80 devops-app
